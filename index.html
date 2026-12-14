@@ -21,6 +21,9 @@
     <meta name="twitter:description" content="A 20-level Three.js platformer with positive collectibles, red enemies, moving platforms, cracking glass, and level-door progression.">
     <title>Happy Collector | 20-Level Three.js Browser Platformer</title>
     <!-- Local Three.js r128 bundled for itch.io/offline reliability. -->
+    <link rel="preload" href="./fonts/LuckiestGuy-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./fonts/AmaticSC-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./fonts/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
     <script src="./libs/three.r128.min.js"></script>
     <style>
 
@@ -29,7 +32,7 @@
             src: url('./fonts/LuckiestGuy-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
-            font-display: swap;
+            font-display: block;
         }
 
         @font-face {
@@ -37,7 +40,7 @@
             src: url('./fonts/AmaticSC-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
-            font-display: swap;
+            font-display: block;
         }
 
         @font-face {
@@ -45,7 +48,7 @@
             src: url('./fonts/AmaticSC-Bold.ttf') format('truetype');
             font-weight: 700;
             font-style: normal;
-            font-display: swap;
+            font-display: block;
         }
 
         :root {
@@ -804,6 +807,24 @@
             width: min(90vw, 80vmin);
         }
     </style>
+<style>html.fonts-loading body { visibility: hidden; }</style>
+<script>
+(function () {
+    if (!document.fonts || !document.fonts.load) return;
+    const root = document.documentElement;
+    root.classList.add("fonts-loading");
+    const timer = setTimeout(reveal, 6000);
+    function reveal() {
+        clearTimeout(timer);
+        root.classList.remove("fonts-loading");
+    }
+    Promise.all([
+        document.fonts.load("400 136px 'Luckiest Guy'"),
+        document.fonts.load("400 32px 'Amatic SC'"),
+        document.fonts.load("700 32px 'Amatic SC'")
+    ]).then(reveal, reveal);
+})();
+</script>
 </head>
 <body>
 
